@@ -1,0 +1,74 @@
+name: CheryConnect
+options:
+  bundleIdPrefix: com.chery.connect
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: ""
+    CODE_SIGNING_REQUIRED: NO
+    CODE_SIGNING_ALLOWED: NO
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    EXCLUDED_ARCHS[sdk=iphonesimulator*]: "arm64 x86_64"
+    VALID_ARCHS: "arm64"
+    ENABLE_PREVIEWS: YES
+    GENERATE_INFOPLIST_FILE: NO
+
+targets:
+  CheryConnect:
+    type: application
+    platform: iOS
+    sources:
+      - path: CheryConnect
+    resources:
+      - path: CheryConnect/CheryVehicleSDK
+        excludes:
+          - "*.swift"
+    info:
+      path: CheryConnect/Info.plist
+      properties:
+        CFBundleDisplayName: 奇瑞智联
+        CFBundleName: CheryConnect
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        CFBundleIdentifier: com.chery.connect
+        CFBundlePackageType: APPL
+        LSRequiresIPhoneOS: true
+        UIApplicationSupportsIndirectInputEvents: true
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSLocationWhenInUseUsageDescription: "需要访问你的位置来显示车辆位置"
+        NSLocationAlwaysWhenInUseUsageDescription: "需要访问你的位置来显示车辆位置"
+        UIStatusBarStyle: UIStatusBarStyleLightContent
+        UIViewControllerBasedStatusBarAppearance: false
+        ITSAppUsesNonExemptEncryption: false
+    entitlements:
+      path: CheryConnect/CheryConnect.entitlements
+      properties:
+        application-identifier: com.chery.connect
+        keychain-access-groups:
+          - com.chery.connect
+    dependencies:
+      - sdk: MapKit.framework
+      - sdk: SwiftUI.framework
+      - sdk: UIKit.framework
+      - sdk: CoreLocation.framework
+      - sdk: Security.framework
+      - sdk: CryptoKit.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.chery.connect
+        INFOPLIST_FILE: CheryConnect/Info.plist
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: ""
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGNING_ALLOWED: NO
