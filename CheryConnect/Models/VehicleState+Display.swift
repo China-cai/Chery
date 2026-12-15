@@ -63,19 +63,20 @@ struct VehicleStateDisplay: Equatable {
         }
 
         // Fuel / energy — try multiple known keys
+        let fuelRange = Self.firstDouble(in: raw, keys: ["mileageSurplusFuel", "fuelMileage"])
+        let elecRange = Self.firstDouble(in: raw, keys: ["electricitymileage", "electricEnduranceMileage"])
         self.fuelPercent = Self.firstDouble(in: raw, keys: ["oilSurplus", "fuelSurplus"])
         self.electricPercent = Self.firstDouble(in: raw, keys: ["electricitySurplus", "soc"])
-        self.fuelRemainingRange = Self.firstDouble(in: raw, keys: ["mileageSurplusFuel", "fuelMileage"])
-        self.electricRemainingRange = Self.firstDouble(in: raw, keys: ["electricitymileage", "electricEnduranceMileage"])
+        self.fuelRemainingRange = fuelRange
+        self.electricRemainingRange = elecRange
         self.odometerKm = Self.firstDouble(in: raw, keys: ["odometer", "mileage"])
 
-        // WLTC total
-        self.wltcTotalRange = {
-            if let fuel = self.fuelRemainingRange, let elec = self.electricRemainingRange {
-                return fuel + elec
-            }
-            return self.electricRemainingRange ?? self.fuelRemainingRange
-        }()
+        // WLTC total — use local vars, not self (init ordering)
+        if let fuel = fuelRange, let elec = elecRange {
+            self.wltcTotalRange = fuel + elec
+        } else {
+            self.wltcTotalRange = elecRange ?? fuelRange
+        }
 
         // Windows — check known window fields
         let windowKeys = ["leftFrontWindow", "rightFrontWindow", "leftBackWindow", "rightBackWindow"]
